@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a27">
+  <meta name="description" content="A clean, responsive weather dashboard powered by Open-Meteo.">
+  <title>Weather — Skyscape</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Skyscape home">
+        <span class="brand-mark" aria-hidden="true">☼</span>
+        <span>sky<span class="brand-light">scape</span></span>
+      </a>
+      <form class="search" id="search-form" role="search">
+        <label class="sr-only" for="city-search">Search for a city</label>
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="city-search" name="city" type="search" placeholder="Search for a city..." autocomplete="off" required>
+        <button type="submit" aria-label="Search">Search</button>
+      </form>
+      <div class="top-actions">
+        <button class="icon-button location-button" id="locate-button" type="button" title="Use my location" aria-label="Use my location">◎</button>
+        <div class="unit-switch" role="group" aria-label="Temperature units">
+          <button type="button" class="unit-button active" data-unit="celsius" aria-pressed="true">°C</button>
+          <span aria-hidden="true">/</span>
+          <button type="button" class="unit-button" data-unit="fahrenheit" aria-pressed="false">°F</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="status-message" id="status-message" role="status" aria-live="polite"></div>
+      <section class="dashboard-grid" aria-label="Weather dashboard">
+        <article class="current-card panel" id="current-card" aria-label="Current weather">
+          <div class="current-backdrop" aria-hidden="true"><span class="sun-orb"></span><span class="cloud cloud-one"></span><span class="cloud cloud-two"></span></div>
+          <div class="current-content">
+            <div class="current-heading">
+              <div>
+                <p class="eyebrow" id="today-label">TODAY</p>
+                <h1 id="city-name">Loading weather...</h1>
+                <p class="location-subtitle" id="location-subtitle">Getting the latest forecast</p>
+              </div>
+              <div class="condition-icon" id="current-icon" aria-hidden="true">☀️</div>
+            </div>
+            <div class="temperature-row">
+              <p class="temperature" id="current-temperature">--<span>°</span></p>
+              <div class="condition-copy">
+                <p id="current-condition">Loading...</p>
+                <span>Feels like <strong id="feels-like">--°</strong></span>
+              </div>
+            </div>
+            <div class="current-footer">
+              <span><span aria-hidden="true">↗</span> H <strong id="today-high">--°</strong></span>
+              <span><span aria-hidden="true">↘</span> L <strong id="today-low">--°</strong></span>
+              <span class="updated" id="updated-at">Updating...</span>
+            </div>
+          </div>
+        </article>
+
+        <section class="panel metrics-panel" aria-labelledby="details-title">
+          <div class="section-heading compact-heading"><div><p class="eyebrow">RIGHT NOW</p><h2 id="details-title">Weather details</h2></div><span class="heading-sparkle" aria-hidden="true">✳</span></div>
+          <div class="metrics-grid">
+            <div class="metric"><span class="metric-icon humidity-icon" aria-hidden="true">◌</span><div><span class="metric-label">Humidity</span><strong id="humidity">--%</strong><span class="metric-note">Relative humidity</span></div></div>
+            <div class="metric"><span class="metric-icon wind-icon" aria-hidden="true">〰</span><div><span class="metric-label">Wind speed</span><strong id="wind-speed">--</strong><span class="metric-note" id="wind-direction">Current wind</span></div></div>
+            <div class="metric"><span class="metric-icon rain-icon" aria-hidden="true">⌁</span><div><span class="metric-label">Precipitation</span><strong id="precipitation">--</strong><span class="metric-note">Today so far</span></div></div>
+            <div class="metric"><span class="metric-icon uv-icon" aria-hidden="true">☼</span><div><span class="metric-label">UV index</span><strong id="uv-index">--</strong><span class="metric-note" id="uv-note">Today's peak</span></div></div>
+          </div>
+          <div class="sun-times"><div><span class="sun-symbol sunrise" aria-hidden="true">↗</span><span>Sunrise</span><strong id="sunrise">--:--</strong></div><div class="sun-arc" aria-hidden="true"><span></span></div><div class="sunset-info"><span class="sun-symbol sunset" aria-hidden="true">↘</span><span>Sunset</span><strong id="sunset">--:--</strong></div></div>
+        </section>
+
+        <section class="panel hourly-panel" aria-labelledby="hourly-title">
+          <div class="section-heading"><div><p class="eyebrow">PLAN YOUR DAY</p><h2 id="hourly-title">Hourly forecast</h2></div><span class="subtle-label">Next 24 hours</span></div>
+          <div class="hourly-list" id="hourly-list" aria-label="Hourly forecast"></div>
+        </section>
+
+        <section class="panel forecast-panel" aria-labelledby="forecast-title">
+          <div class="section-heading"><div><p class="eyebrow">THE WEEK AHEAD</p><h2 id="forecast-title">7-day forecast</h2></div><span class="subtle-label">Daily outlook</span></div>
+          <div class="forecast-list" id="forecast-list" aria-label="Seven day forecast"></div>
+        </section>
+      </section>
+      <footer class="page-footer"><span>Weather for wherever life takes you.</span><span>Forecast data by <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a></span></footer>
+    </main>
+  </div>
+</body>
+</html>
